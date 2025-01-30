@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Web App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/style.js"></script>
+    <script src="js/script.js"></script>
+</head>
+<body class="bg-gradient-to-b from-gray-900 to-black text-white min-h-screen font-mono">
+<nav class="p-10 text-white shadow-md flex justify-around text-2xl">
+    <ul class="flex space-x-24">
+        <li><a href="#import" class="transition duration-150 ease-in-out hover:text-gray-400">Import</a></li>
+        <li><a href="#temps-reel" class="transition duration-150 ease-in-out hover:text-gray-400">Temps Réel</a></li>
+        <li><a href="#verification" class="transition duration-150 ease-in-out hover:text-gray-400">Vérification</a></li>
+    </ul>
+</nav>
+
+<div class="container mx-auto mt-6 p-4">
+    <section id="import" class="flex flex-col items-center">
+        <!-- Section pour afficher le nom du fichier et le message de succès -->
+        <div id="file-info" class="mt-4 text-white hidden">
+            <p id="file-name" class="text-green-400"></p>
+            <p id="success-message" class="text-green-400">Fichier téléchargé avec succès!</p>
+        </div>
+
+        <button id="analyze-btn" class="mt-4 hidden border-double text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-150 ease-in-out hover:text-gray-400">Analyser</button>
+
+        <div id="drop-zone" class="mt-4 w-64 h-64 flex items-center justify-center border-2 border-dashed border-gray-400 rounded-lg cursor-pointer bg-gray-700">
+            <img src="https://cdn-icons-png.flaticon.com/512/3097/3097412.png" alt="Upload Logo" class="h-16 w-16">
+            <input type="file" id="file-input" class="hidden" accept="image/*">
+        </div>
+
+        <!-- Bouton pour analyser l'image -->
+    </section>
+    <section id="temps-reel" class="hidden">
+        <h2 class="text-xl font-bold">Temps Réel</h2> <p>Section Temps Réel...</p>
+    </section>
+    <section id="verification" class="hidden">
+        <h2 class="text-xl font-bold">Vérification</h2> <p>Section Vérification...</p>
+    </section>
+</div>
+</body>
+</html>
