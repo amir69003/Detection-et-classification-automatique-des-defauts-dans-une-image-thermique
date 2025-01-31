@@ -6,7 +6,7 @@
     <title>IA Web App</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/style.js"></script>
-    <script src="js/script.js"></script>
+    <script type="module" src="js/script.js"></script>
 </head>
 <body class="bg-gradient-to-b from-gray-900 to-black text-white min-h-screen font-mono">
 <nav class="p-10 text-white shadow-md flex justify-around text-2xl">
@@ -25,21 +25,38 @@
             <p id="success-message" class="text-green-400">Fichier téléchargé avec succès!</p>
         </div>
 
+        <!-- Résultat de la prédiction -->
+        <section id="result" class="hidden">
+            <h2 class="text-xl font-bold">Résultat de l'analyse</h2>
+            <p id="result-text" class="mt-4"></p>
+
+            <!-- Image originale -->
+            <img id="result-image" class="border-2 border-gray-400 rounded-lg" />
+
+        </section>
+
+        <!-- Bouton d'analyse -->
         <button id="analyze-btn" class="mt-4 hidden border-double text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-150 ease-in-out hover:text-gray-400">Analyser</button>
 
+        <!-- Zone de téléchargement de l'image -->
         <div id="drop-zone" class="mt-4 w-64 h-64 flex items-center justify-center border-2 border-dashed border-gray-400 rounded-lg cursor-pointer bg-gray-700">
             <img src="https://cdn-icons-png.flaticon.com/512/3097/3097412.png" alt="Upload Logo" class="h-16 w-16">
             <input type="file" id="file-input" class="hidden" accept="image/*">
         </div>
+    </section>
 
-        <!-- Bouton pour analyser l'image -->
-    </section>
+
+
     <section id="temps-reel" class="hidden">
-        <h2 class="text-xl font-bold">Temps Réel</h2> <p>Section Temps Réel...</p>
+        <h2 class="text-xl font-bold">Temps Réel</h2>
+        <p>Section Temps Réel...</p>
     </section>
+
     <section id="verification" class="hidden">
-        <h2 class="text-xl font-bold">Vérification</h2> <p>Section Vérification...</p>
+        <h2 class="text-xl font-bold">Vérification</h2>
+        <p>Section Vérification...</p>
     </section>
 </div>
+
 </body>
 </html>
