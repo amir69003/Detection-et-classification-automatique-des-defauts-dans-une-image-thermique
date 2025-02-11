@@ -15,7 +15,8 @@ from ultralytics import YOLO
 import torch
 import io
 from os.path import basename  # Ajoute cette importation en haut du fichier
-
+import threading
+import cv2
 
 # Chargement des modèles
 model = tf.keras.models.load_model("../serveur/modele/modele_AVEC_SANS.h5")
@@ -107,6 +108,7 @@ class MainWindow(QWidget):
         self.sidebar = QListWidget()
         self.sidebar.addItem(QListWidgetItem("Analyse"))
         self.sidebar.addItem(QListWidgetItem("Historique"))
+        self.sidebar.addItem(QListWidgetItem("Détection Temps Réel"))
         self.sidebar.currentRowChanged.connect(self.display_page)
         main_layout.addWidget(self.sidebar, 1)
 
@@ -114,8 +116,12 @@ class MainWindow(QWidget):
         self.pages = QStackedWidget()
         self.analyse_page = self.create_analyse_page()
         self.historique_page = self.create_historique_page()
+        self.realtime_page = self.create_realtime_detection_page()
+       
+
         self.pages.addWidget(self.analyse_page)
-        self.pages.addWidget(self.historique_page)
+        self.pages.addWidget(self.historique_page) 
+        self.pages.addWidget(self.realtime_page)
         main_layout.addWidget(self.pages, 3)
 
         self.setLayout(main_layout)
@@ -158,6 +164,30 @@ class MainWindow(QWidget):
         return page
 
     # Reste du code ...
+
+
+    def create_realtime_detection_page(self):
+        page = QWidget()
+        layout = QVBoxLayout()
+    
+        self.camera_selector = QListWidget()
+        self.detect_available_cameras()
+        layout.addWidget(self.camera_selector)
+    
+        self.start_button = QPushButton("Démarrer Détection")
+        self.start_button.clicked.connect(self.start_realtime_detection)
+        layout.addWidget(self.start_button)
+    
+        self.stop_button = QPushButton("Arrêter Détection")
+        self.stop_button.clicked.connect(self.stop_realtime_detection)
+        self.stop_button.setEnabled(False)
+        layout.addWidget(self.stop_button)
+    
+        self.video_label = QLabel()
+        layout.addWidget(self.video_label)
+    
+        page.setLayout(layout)
+        return page
 
     def upload_image(self):
         file_path, _ = QFileDialog.getOpenFileName(self, "Choisir une image", "", "Images (*.png *.jpg *.jpeg)")
@@ -279,7 +309,72 @@ class MainWindow(QWidget):
             self.history_list.addItem("--------------------------------------------------")
         conn.close()
         
+    
+
+    
+    def detect_available_cameras(self):
+        self.camera_selector.clear()
+        for i in range(5):  # Vérifie les 5 premières caméras
+            cap = cv2.VideoCapture(i)
+            if cap.isOpened():
+                self.camera_selector.addItem(f"Caméra {i}")
+                cap.release()
+    
+    def start_realtime_detection(self):
+        selected_camera = self.camera_selector.currentRow()
+        if selected_camera == -1:
+            QMessageBox.warning(self, "Erreur", "Sélectionnez une caméra")
+            return
+    
+        self.running = True
+        self.start_button.setEnabled(False)
+        self.stop_button.setEnabled(True)
+    
+        self.thread = threading.Thread(target=self.detect_yolo_realtime, args=(selected_camera,))
+        self.thread.start()
+    
+    def stop_realtime_detection(self):
+        self.running = False
+        self.start_button.setEnabled(True)
+        self.stop_button.setEnabled(False)
+    
+    def detect_yolo_realtime(self, camera_index):
+        cap = cv2.VideoCapture(camera_index)
+        while self.running and cap.isOpened():
+            ret, frame = cap.read()
+            if not ret:
+                break
+    
+            # Convertir en RGB
+            frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            image = Image.fromarray(frame_rgb)
+    
+            # YOLO detection
+            results = yolo_model(image)
+            draw = ImageDraw.Draw(image)
+    
+            for result in results:
+                for box, cls in zip(result.boxes.xyxy.cpu().numpy(), result.boxes.cls.cpu().numpy()):
+                    x1, y1, x2, y2 = box
+                    class_id = int(cls)
+                    class_name = ['ST_INF', 'SL PLI', 'STP', 'ST_Sup', 'ST_Sup_Pli'][class_id]
+    
+                    draw.rectangle([x1, y1, x2, y2], outline="red", width=3)
+                    draw.text((x1, y1 - 10), class_name, fill="red")
+    
+            # Convertir pour PyQt
+            img_byte_arr = io.BytesIO()
+            image.save(img_byte_arr, format='PNG')
+            pixmap = QPixmap()
+            pixmap.loadFromData(img_byte_arr.getvalue())
+    
+            self.video_label.setPixmap(pixmap.scaled(640, 480, Qt.AspectRatioMode.KeepAspectRatio))
+    
+        cap.release()
+
     def display_page(self, index):
+        if index == 2:  # Détection en temps réel
+            self.detect_available_cameras()
         self.pages.setCurrentIndex(index)
 
 if __name__ == "__main__":
