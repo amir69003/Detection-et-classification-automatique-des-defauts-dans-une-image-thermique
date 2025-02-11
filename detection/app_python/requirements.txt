@@ -1,0 +1,8 @@
+PyQt6
+tensorflow
+numpy
+opencv-python
+pillow
+ultralytics
+torch
+sqlite3
