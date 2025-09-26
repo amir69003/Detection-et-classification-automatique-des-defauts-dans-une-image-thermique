@@ -23,3 +23,5 @@ Il repose sur des techniques avancées de **Deep Learning**, combinant :
 - **Frameworks ML/DL** : TensorFlow, YOLO 
 - **Web** : Flask , HTML/CSS
 - **Interface locale** : PyQt6 
+
+![Texte alternatif](image/Capture_d_écran_2025-09-26_à_20.12.44.png)
