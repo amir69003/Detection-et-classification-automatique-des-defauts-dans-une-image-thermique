@@ -3,7 +3,7 @@ Ce projet a pour objectif de **détecter et classifier automatiquement des faute
 Il repose sur des techniques avancées de **Deep Learning**, combinant :
 
 - 🧠 **Un modèle fine-tuné** sur un grand réseau de neurones convolutif (**CNN**) pour déterminer si une image contient une faute ou non.  
-- 🔎 **YOLO (You Only Look Once)** pour une détection précise et localisée des fautes.  
+- 🔎 **YOLO** pour une détection précise et localisée des fautes.  
 - 🌐 **Une application web** intuitive permettant d’uploader une image et de visualiser les résultats.  
 - 💻 **Une application exécutable** utilisable hors ligne, qui indique directement si une faute est détectée.  
 
