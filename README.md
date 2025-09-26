@@ -19,7 +19,7 @@ Il repose sur des techniques avancées de **Deep Learning**, combinant :
 ---
 
 # 🛠️ Technologies utilisées
-- **Langages** : Python, JavaScript (pour le front-end web)  
-- **Frameworks ML/DL** : PyTorch / TensorFlow, YOLOv5/YOLOv8 (selon version utilisée)  
+- **Langages** : Python, JavaScript
+- **Frameworks ML/DL** : TensorFlow, YOLO 
 - **Web** : FastAPI / Flask (backend), HTML/CSS/JS (frontend)  
-- **Interface locale** : PyInstaller / Streamlit (selon l’exécutable choisi)  
+- **Interface locale** : PyQt6 
