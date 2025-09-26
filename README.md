@@ -21,5 +21,5 @@ Il repose sur des techniques avancées de **Deep Learning**, combinant :
 # 🛠️ Technologies utilisées
 - **Langages** : Python, JavaScript
 - **Frameworks ML/DL** : TensorFlow, YOLO 
-- **Web** : FastAPI / Flask (backend), HTML/CSS/JS (frontend)  
+- **Web** : Flask , HTML/CSS
 - **Interface locale** : PyQt6 
